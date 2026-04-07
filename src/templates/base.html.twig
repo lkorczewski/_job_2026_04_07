@@ -1,0 +1,37 @@
+<!doctype html>
+{% set subtitle_header = block('subtitle') is defined ? block('subtitle')|trim : false %}
+<html lang="{{ app.locale }}" class="h-100">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>
+            {% block title %}Symfony NBP{% endblock %}
+            {% if subtitle_header is not empty %} - {{ subtitle_header }}{% endif %}
+        </title>
+        {{ encore_entry_link_tags('base') }}
+        {% block stylesheets %}{% endblock %}
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/material-design-iconic-font/2.2.0/css/material-design-iconic-font.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    </head>
+    <body class="h-100 d-flex flex-column">
+    <div id="header" class="container-fluid">
+        <div class="container">
+            {% include 'components/partials/layout/header.html.twig' %}
+        </div>
+    </div>
+    <div class="container-fluid flex-grow-1 py-3">
+        {% if subtitle_header is not empty %}
+            <div class="container my-3 mb-5">
+                <h2 class="subtitle">{{ subtitle_header }}</h2>
+            </div>
+        {% endif %}
+        {% block body %}{% endblock %}
+    </div>
+    <div id="footer" class="container-fluid">
+        <div class="container py-3 text-center">
+            {% include 'components/partials/layout/footer.html.twig' %}
+        </div>
+    </div>
+    {{ encore_entry_script_tags('base') }}
+    {% block javascripts %}{% endblock %}
+    </body>
+</html>

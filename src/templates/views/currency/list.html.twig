@@ -1,0 +1,49 @@
+{% extends 'base.html.twig' %}
+
+{% block subtitle %}{{ 'currency.list.title'|trans }}{% endblock %}
+
+{% block body %}
+    <div class="container">
+        {% import 'components/macro/bs_components.html.twig' as bs %}
+        <div class="d-flex justify-content-end gap-2 mb-4">
+            {{ bs.moduleActionLink(path(constant('\\App\\Enum\\Route::CURRENCY_CREATE').value), 'currency.list.action.create'|trans, 'plus', 'btn-primary') }}
+            {% if is_granted(constant('\\App\\Enum\\Role::ROLE_ADMIN').value) %}
+                {{ bs.moduleActionLink(path(constant('\\App\\Enum\\Route::CURRENCY_API_LIST').value), 'currency.list.action.nbp'|trans, 'download', 'btn-secondary') }}
+            {% endif %}
+        </div>
+{#        <div class="card border-0 shadow-sm">#}
+{#            <div class="card-body">#}
+                <table
+                    id="currency-dt"
+                    class="table dt-table mb-0"
+                    data-source-url="{{ search_url }}"
+                    data-view-url="{{ view_url }}"
+                    data-edit-url="{{ edit_url }}"
+                    data-delete-url="{{ delete_url }}"
+                    data-language-url="{{ asset('datatables/pl.json') }}"
+                    data-name-label="{{ 'currency.fields.name'|trans }}"
+                    data-code-label="{{ 'currency.fields.code'|trans }}"
+                    data-value-label="{{ 'currency.list.table.rate'|trans }}"
+                    data-actions-label="{{ 'currency.list.table.actions'|trans }}"
+                    data-view-label="{{ 'currency.list.action.view'|trans }}"
+                    data-edit-label="{{ 'currency.list.action.edit'|trans }}"
+                    data-delete-label="{{ 'currency.list.action.delete'|trans }}"
+                >
+                    <thead>
+                    <tr>
+                        <th>{{ 'currency.fields.name'|trans }}</th>
+                        <th>{{ 'currency.fields.code'|trans }}</th>
+                        <th>{{ 'currency.list.table.rate'|trans }}</th>
+                        <th>{{ 'currency.list.table.actions'|trans }}</th>
+                    </tr>
+                    </thead>
+                </table>
+{#            </div>#}
+{#        </div>#}
+    </div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    {{ encore_entry_script_tags('currency-list') }}
+{% endblock %}

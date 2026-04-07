@@ -1,0 +1,51 @@
+{% macro alert(message, class = 'danger', icon = null, dismissable = false, dismissLabel = false) %}
+    {% import _self as bsComp %}
+    <div class="alert alert-{{ class }}{% if dismissable %} alert-dismissible fade show{% endif %}{% if icon %} d-flex align-items-center{% endif %}"
+         role="alert">
+        {% if icon %}
+            {{ bsComp.zmdiIcon(icon, 'lg', 'me-3') }}
+        {% endif %}
+        {% if icon %}
+        <div>
+            {% endif %}
+            {{ message }}
+            {% if icon %}
+        </div>
+        {% endif %}
+        {% if dismissable %}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"
+                    aria-label="{{ dismissLabel ? dismissLabel : 'common.close'|trans }}">
+            </button>
+        {% endif %}
+    </div>
+{% endmacro alert %}
+
+{% macro moduleActionLink(path, label, icon = 'question-mark', class = 'btn-primary', openInNewTab = false, id = null, iconOnly = false) %}
+    {% import _self as bsComp %}
+    <a href="{{ path }}" class="btn ps-3 pe-{% if iconOnly %}3{% else %}4{% endif %} {{ class }}" {% if openInNewTab %}target="_blank"{% endif %}
+        {% if id %}id="{{ id }}"{% endif %}
+        aria-label="{{ label }}" title="{{ label }}">
+        {{ bsComp.zmdiIcon(icon, 'lg') }}{% if not iconOnly %}&nbsp;{{ label }}{% endif %}
+    </a>
+{% endmacro %}
+
+{% macro zmdiIcon(icon, size = 'lg', class = null) %}
+    <span class="zmdi zmdi-hc-fw zmdi-hc-{{ size }} zmdi-{{ icon }} {{ class }}"></span>
+{% endmacro %}
+
+{% macro cancelButton(path, label = null) %}
+    {% set label = label ?: 'common.cancel'|trans %}
+    <a href="{{ path }}" class="btn btn-danger"
+       aria-label="{{ label }}" title="{{ label }}">
+        {{ label }}
+    </a>
+{% endmacro %}
+
+{% macro editButton(path, label = null, class = null) %}
+    {% set label = label ?: 'common.button.edit'|trans %}
+    {% set class = class ?: 'btn btn-primary' %}
+    <a href="{{ path }}" class="{{ class }}"
+       aria-label="{{ label }}" title="{{ label }}">
+        {{ label }}
+    </a>
+{% endmacro %}

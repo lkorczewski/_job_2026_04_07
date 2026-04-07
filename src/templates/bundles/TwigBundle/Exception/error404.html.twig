@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <div class="text-center">
+        <h1 class="display-1 fw-bold">404</h1>
+        <p class="fs-3"><span class="text-danger">Ups!</span> {{ 'common.flash.error_404'|trans }}</p>
+        <p class="lead">
+            {{ 'common.flash.error_404_message'|trans }}
+        </p>
+    </div>
+{% endblock %}

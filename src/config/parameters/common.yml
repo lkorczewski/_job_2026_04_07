@@ -1,0 +1,2 @@
+parameters:
+    session.table: 'user_session'

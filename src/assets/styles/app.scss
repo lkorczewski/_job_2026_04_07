@@ -1,0 +1,40 @@
+$body-color: #050938;
+
+@import 'bootstrap/scss/bootstrap';
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap');
+
+:root {
+  --bs-body-font-family: "Roboto", sans-serif;
+  --bs-link-color: $body-color;
+  --bs-link-color-rgb: 5, 9, 56;
+}
+
+.dt-table {
+  width: 100%;
+  vertical-align: middle;
+}
+
+.dt-actions {
+  white-space: nowrap;
+}
+
+.dt-action-button {
+  width: 2rem;
+  height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.dt-toolbar .dataTables_length label,
+.dt-toolbar .dataTables_filter label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dt-toolbar .dataTables_length select,
+.dt-toolbar .dataTables_filter input {
+  display: inline;
+}

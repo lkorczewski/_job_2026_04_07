@@ -1,0 +1,18 @@
+<div class="container form-wrapper">
+    <div class="row justify-content-center">
+        <div class="{% block custom_classes %}col col-md-10 col-lg-8 col-xxl-6{% endblock %}">
+            {% block wrapper_content %}
+                {{ form_start(form) }}
+                {% block form_content %}{% endblock %}
+                <div class="row pt-5">
+                    <div class="col text-end">
+                        {% block form_controls %}
+                            {{ form_rest(form) }}
+                        {% endblock %}
+                    </div>
+                </div>
+                {{ form_end(form, {render_rest: (render_rest is defined ? render_rest : true)}) }}
+            {% endblock %}
+        </div>
+    </div>
+</div>

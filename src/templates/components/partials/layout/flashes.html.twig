@@ -1,0 +1,14 @@
+{% import 'components/macro/bs_components.html.twig' as bs %}
+{% if app.user %}
+    {% for type, messages in app.flashes %}
+        {% if loop.first %}
+            <div class="mt-5">
+        {% endif %}
+        {% for message in messages %}
+            {{ bs.alert(message|trans, type, false, true) }}
+        {% endfor %}
+        {% if loop.last %}
+            </div>
+        {% endif %}
+    {% endfor %}
+{% endif %}

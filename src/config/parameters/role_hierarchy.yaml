@@ -1,0 +1,4 @@
+security:
+    role_hierarchy:
+        ROLE_ADMIN:
+            - !php/enum App\Enum\Role::ROLE_USER->value

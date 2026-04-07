@@ -1,0 +1,47 @@
+networks:
+  symfony-nbp:
+    name: symfony-nbp
+    external: false
+
+volumes:
+  postgresql-persistence:
+    name: symfony-nbp-postgresql_data
+    external: false
+
+services:
+  nginx:
+    container_name: symfony-nbp-nginx
+    image: symfony-nbp-nginx:latest
+    networks:
+      - symfony-nbp
+    ports:
+      - "80:80"
+    volumes:
+      - ./src/public:/app/src/public:ro
+  app:
+    container_name: symfony-nbp-app
+    image: symfony-nbp-phpfpm:latest
+    networks:
+      - symfony-nbp
+    volumes:
+      - ./src:/app/src
+      - ./vendor:/app/vendor
+      - ./var:/app/var
+    environment:
+      COMPOSER_HOME: /app/var/composer
+  postgresql:
+    container_name: symfony-nbp-postgresql
+    image: symfony-nbp-postgresql:latest
+    networks:
+      - symfony-nbp
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgresql-persistence:/var/lib/postgresql/data
+    environment:
+      POSTGRES_PASSWORD: postgres
+  redis:
+    container_name: symfony-nbp-redis
+    image: symfony-nbp-redis:latest
+    networks:
+      - symfony-nbp

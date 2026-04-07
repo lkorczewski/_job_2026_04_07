@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block subtitle %}{{ 'currency.api.list.title'|trans }}{% endblock %}
+
+{% block body %}
+    <div class="container">
+        {% import 'components/macro/bs_components.html.twig' as bsComp %}
+        <table
+            id="currency-nbp-dt"
+            class="table dt-table mb-0"
+            data-source-url="{{ search_url }}"
+            data-language-url="{{ asset('datatables/pl.json') }}"
+            data-name-label="{{ 'currency.fields.name'|trans }}"
+            data-code-label="{{ 'currency.fields.code'|trans }}"
+            data-value-label="{{ 'currency.list.table.rate'|trans }}"
+            data-actions-label="{{ 'currency.list.table.actions'|trans }}"
+            data-add-label="{{ 'currency.api.list.action.add'|trans }}"
+            data-add-url="{{ path(constant('\\App\\Enum\\Route::CURRENCY_API_ADD').value, {'code': '__CODE__'}) }}"
+        >
+            <thead>
+            <tr>
+                <th>{{ 'currency.fields.name'|trans }}</th>
+                <th>{{ 'currency.fields.code'|trans }}</th>
+                <th>{{ 'currency.list.table.rate'|trans }}</th>
+                <th>{{ 'currency.list.table.actions'|trans }}</th>
+            </tr>
+            </thead>
+        </table>
+        <div class="pt-5">
+            {{ bsComp.cancelButton(path(constant('\\App\\Enum\\Route::CURRENCY_LIST').value)) }}
+        </div>
+    </div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    {{ encore_entry_script_tags('currency-api-list') }}
+{% endblock %}

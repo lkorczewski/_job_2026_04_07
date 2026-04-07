@@ -1,0 +1,5 @@
+currency:
+  duplicate: 'Waluta o tym kodzie już istnieje'
+  code:
+    length: 'Kod waluty musi mieć dokładnie 3 znaki'
+    letters: 'Kod waluty może zawierać wyłącznie litery A-Z'

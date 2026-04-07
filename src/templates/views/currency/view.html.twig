@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block subtitle %}{{ 'currency.view.title'|trans }}{% endblock %}
+
+{% block body %}
+    {% embed 'components/partials/form_wrapper.html.twig' %}
+        {% block wrapper_content %}
+            {% import 'components/macro/bs_components.html.twig' as bsComp %}
+            <div class="mb-4">
+                <label class="form-label">{{ 'currency.fields.name'|trans }}</label>
+                <input type="text" name="currency[name]" class="form-control bg-body-secondary text-body-secondary" value="{{ currency.name }}" disabled>
+            </div>
+            <div>
+                <label class="form-label">{{ 'currency.fields.code'|trans }}</label>
+                <input type="text" name="currency[code]" class="form-control bg-body-secondary text-body-secondary" value="{{ currency.code }}" disabled>
+            </div>
+            <div class="pt-5">
+                <h5 class="rates-list">{{ 'currency.rates.day_title'|trans }}</h5>
+                <ul class="list-group">
+                    {% for rate in currency.rates %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span>{{ rate.date ? rate.date|date('Y-m-d') : '' }}</span>
+                            <strong>{{ rate.value is not null ? rate.value ~ ' PLN' : '' }}</strong>
+                        </li>
+                    {% else %}
+                        <li class="list-group-item">{{ 'currency.rates.empty'|trans }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="row pt-5">
+                <div class="col d-flex justify-content-between align-items-center">
+                    {{ bsComp.cancelButton(path(constant('\\App\\Enum\\Route::CURRENCY_LIST').value)) }}
+                </div>
+            </div>
+        {% endblock %}
+    {% endembed %}
+{% endblock %}

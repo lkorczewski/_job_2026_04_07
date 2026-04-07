@@ -1,0 +1,12 @@
+{% if app.user %}
+    {% set userAction = { path: path(constant('\\App\\Enum\\Route::SECURITY_LOGOUT').value), icon: 'square-right', label: 'security.login.form.logout_button'|trans } %}
+{% else %}
+    {% set userAction = { path: path(constant('\\App\\Enum\\Route::SECURITY_LOGIN').value), icon: 'square-right', label: 'security.login.form.login_button'|trans } %}
+{% endif %}
+{% if app.request.get('_route') != constant('\\App\\Enum\\Route::SECURITY_LOGIN').value %}
+    <a href="{{ userAction.path }}" class="focus-ring focus-ring-dark rounded-2"
+       aria-label="{{ userAction.label }}">
+        <i class="zmdi zmdi-hc-fw zmdi-hc-lg zmdi-{{ userAction.icon }}"></i>
+        {{ userAction.label }} ({{ app.user.login }})
+    </a>
+{% endif %}

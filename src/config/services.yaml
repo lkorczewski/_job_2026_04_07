@@ -1,0 +1,35 @@
+parameters:
+  .container.dumper.inline_factories: true
+
+imports:
+  - { resource: 'parameters/common.yml' }
+  - { resource: 'parameters/nbp_api.yml' }
+  - { resource: 'parameters/role_hierarchy.yaml' }
+
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    bind:
+      $nbpApiFormat: '%nbp_api_format%'
+
+  App\:
+    resource: '../src/'
+    exclude:
+      - '../src/DependencyInjection/'
+      - '../src/Entity/'
+      - '../src/Kernel.php'
+
+  App\Security\PostgresSessionHandler:
+    arguments:
+      $dsn: '%env(DATABASE_URL)%'
+      $options: { db_table: '%session.table%' }
+
+  App\Service\Api\NbpApiInterface: '@App\Service\Api\NbpApi'
+
+when@test:
+  services:
+    _defaults:
+      autowire: true
+      autoconfigure: true
+      public: false

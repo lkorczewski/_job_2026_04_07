@@ -1,0 +1,2 @@
+parameters:
+    nbp_api_format: '%env(NBP_API_FORMAT)%'

@@ -1,0 +1,71 @@
+common:
+  button:
+    save: Zapisz
+
+  cancel: Anuluj
+
+  flash:
+    home: 'Strona główna'
+    error: 'Wystąpił nieoczekiwany błąd aplikacji.'
+    error_403: 'Brak dostępu'
+    error_403_message: 'Nie masz uprawnień do wyświetlenia tej strony'
+    error_404: 'Nie znaleziono strony'
+    error_404_message: 'Strona, której szukasz, nie istnieje lub została przeniesiona'
+    error_500: 'Wystąpił błąd serwera'
+    error_500_message: 'Wystąpił błąd serwera. Spróbuj ponownie później.'
+    attention: Uwaga!
+
+footer:
+  system_description: 'MobileMS'
+
+currency:
+  create:
+    title: Dodawanie waluty
+  update:
+    title: Edycja waluty
+  view:
+    title: Podgląd waluty
+  fields:
+    name: Nazwa
+    code: Kod
+  rates:
+    title: Kursy
+    day_title: Kurs na dzień
+    date: Data
+    value: Wartość
+    empty: Brak kursów.
+  api:
+    list:
+      title: Waluty dostępne w API NBP
+      placeholder: Lista walut NBP nie jest jeszcze gotowa.
+      action:
+        add: Dodaj
+  message:
+    created: Waluta została dodana.
+    fetch_error: Błąd pobierania danych z API NBP
+  list:
+    title: Lista walut
+    action:
+      create: Nowa waluta
+      nbp: Waluty NBP
+      view: Podgląd
+      edit: Edytuj
+      delete: Usuń
+    table:
+      rate: Kurs
+      actions: Akcje
+
+security:
+  login:
+    card:
+      login_header: 'Logowanie do systemu'
+
+    form:
+      login_button: Zaloguj
+      password: Hasło
+      logout_button: Wyloguj
+      login_or_email: 'E-mail / Login'
+      login: Login
+
+  flash:
+    unauthorized: 'Brak uprawnień do wykonania tej akcji'

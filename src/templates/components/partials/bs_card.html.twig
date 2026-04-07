@@ -1,0 +1,10 @@
+{%- set cardClasses = block('cardClass') ?? null -%}
+{%- set cardId = block('cardId') ?? null -%}
+<div {% if cardId %}id="{{ cardId|e('html_attr') }}"{% endif %} class="card{{ cardClasses ? ' ' ~ cardClasses }}">
+    {% if block('cardTitle') is defined %}
+        <div class="card-body">
+            <h2 class="card-title text-center fw-bold">{{ block('cardTitle') }}</h2>
+        </div>
+    {% endif %}
+    {{ block('cardBody') ?? null }}
+</div>

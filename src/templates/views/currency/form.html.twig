@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+
+{% block subtitle %}{{ title_key|default('currency.create.title')|trans }}{% endblock %}
+
+{% block body %}
+    {% embed 'components/partials/form_wrapper.html.twig' %}
+        {% block wrapper_content %}
+            {{ form_start(form) }}
+            {{ form_row(form.name) }}
+            {{ form_row(form.code) }}
+            <div class="row pt-5">
+                <div class="col d-flex justify-content-between align-items-center">
+                    {% import 'components/macro/bs_components.html.twig' as bsComp %}
+                    {{ bsComp.cancelButton(path(constant('\\App\\Enum\\Route::CURRENCY_LIST').value)) }}
+                    <div>
+                        {% import 'components/macro/bs_form_buttons.html.twig' as bsBtns %}
+                        {{ bsBtns.button(form.save, 'submit', 'save') }}
+                    </div>
+                </div>
+            </div>
+            {{ form_end(form) }}
+        {% endblock %}
+    {% endembed %}
+{% endblock %}

@@ -1,0 +1,10 @@
+framework:
+    cache:
+        default_redis_provider: '%env(REDIS_DSN)%'
+        app: cache.adapter.redis
+
+        pools:
+            nbp_api_list_cache:
+                adapter: cache.app
+            nbp_api_rates_cache:
+                adapter: cache.app
