@@ -9,8 +9,6 @@ use Exception;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\HttpFoundation\Session\SessionFactoryInterface;
-use Symfony\Component\HttpFoundation\Session\SessionInterface;
 use function Symfony\Component\String\s;
 
 trait CurrencyApiHttpTrait
@@ -54,22 +52,7 @@ trait CurrencyApiHttpTrait
             uri: '/currencies/api/add/' . s($code)->upper(),
         );
 
-        // These tests read flash messages from KernelBrowser::getRequest()->getSession(),
-        // so the request object returned by BrowserKit needs the session attached explicitly.
-        if (!$client->getRequest()->hasSession()) {
-            /** @var SessionFactoryInterface $sessionFactory */
-            $sessionFactory = self::getContainer()->get('session.factory');
-            /** @var SessionInterface $session */
-            $session = $sessionFactory->createSession();
-            $sessionCookie = $client->getCookieJar()->get($session->getName());
-
-            if ($sessionCookie !== null) {
-                $session->setId($sessionCookie->getValue());
-            }
-
-            $session->start();
-            $client->getRequest()->setSession($session);
-        }
+        $this->ensureSessionOnCurrentRequest($client);
 
         return $client;
     }

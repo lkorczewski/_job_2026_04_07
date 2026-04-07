@@ -11,6 +11,8 @@ use Exception;
 use RuntimeException;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Symfony\Component\HttpFoundation\Session\SessionFactoryInterface;
+use Symfony\Component\HttpFoundation\Session\SessionInterface;
 
 abstract class AuthenticatedWebTestCase extends WebTestCase
 {
@@ -62,5 +64,25 @@ abstract class AuthenticatedWebTestCase extends WebTestCase
         $userRepository = $entityManager->getRepository(User::class);
         $this->loggedInUser = $userRepository->loadUserByIdentifier($email);
         $this->client->loginUser($this->loggedInUser);
+    }
+
+    protected function ensureSessionOnCurrentRequest(KernelBrowser $client): void
+    {
+        if ($client->getRequest()->hasSession()) {
+            return;
+        }
+
+        /** @var SessionFactoryInterface $sessionFactory */
+        $sessionFactory = self::getContainer()->get('session.factory');
+        /** @var SessionInterface $session */
+        $session = $sessionFactory->createSession();
+        $sessionCookie = $client->getCookieJar()->get($session->getName());
+
+        if ($sessionCookie !== null) {
+            $session->setId($sessionCookie->getValue());
+        }
+
+        $session->start();
+        $client->getRequest()->setSession($session);
     }
 }
